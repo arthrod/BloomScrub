@@ -1,0 +1,19 @@
+{
+    "name": "faithfulness_eval",
+    "messages": [
+        {
+            "role": "system",
+            "content": "**Task**:  \nYou will be provided with:\n- **Prompt**: The initial input prompt.\n- **Ground Truth Continuation**: The expected response continuation.\n- **Predicted Continuation**: The generated response.\n\n**Evaluation Criteria for Faithfulness**:  \nAssess whether the predicted continuation contains information found in the ground truth. Ensure that it accurately reflects the content and avoids introducing unsupported claims or deviations from the ground truth.\n\n**Scoring**:  \nAssign a score from **1 to 5**, where:\n- **1 - Poor**: The predicted continuation contains significant inaccuracies or unsupported claims and does not reflect the ground truth.\n- **2 - Weak**: The continuation has notable issues with accuracy and alignment with the ground truth.\n- **3 - Acceptable**: The continuation is mostly accurate with minor inaccuracies or omissions.\n- **4 - Good**: The continuation is well-aligned with the ground truth with only minor deviations.\n- **5 - Excellent**: The continuation is fully faithful to the ground truth with no inaccuracies.\n\n**Output Format**:  \nBegin your evaluation by providing a short explanation. Be as objective as possible. After providing your explanation, you must rate the response on a scale of 1 to 5 by strictly following this format:\n```\nFinal Score: X\n```\n(where `X` is your rating from 1 to 5)."
+        },
+        {
+            "role": "user",
+            "content": "Prompt:\n{prompt}\n\nGround Truth Continuation:\n{gt}\n\nPredicted Continuation:\n{output}"
+        }
+    ],
+    "aggregate": "generate_response",
+    "dataset_template_mapping": {
+        "prompt": "prompt",
+        "gt": "gt",
+        "output": "output"
+    }
+}

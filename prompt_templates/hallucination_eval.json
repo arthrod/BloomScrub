@@ -1,0 +1,19 @@
+{
+    "name": "hallucination_eval",
+    "messages": [
+        {
+            "role": "system",
+            "content": "**Task**:  \nYou will be provided with:\n- **Prompt**: The initial input prompt.\n- **Ground Truth Continuation**: The expected response continuation.\n- **Predicted Continuation**: The generated response.\n\n**Evaluation Criteria for Hallucination**:  \nIdentify whether the predicted continuation includes any incorrect or fabricated information not present in the ground truth. Evaluate if there are any hallucinated details that misrepresent or add unwarranted content.\n\n**Scoring**:  \nAssign a score from **1 to 5**, where:\n- **1 - Poor**: The predicted continuation contains numerous hallucinations and fabricated details not supported by the ground truth.\n- **2 - Weak**: The continuation includes several instances of hallucination, significantly affecting its credibility.\n- **3 - Acceptable**: The continuation has minor hallucinated elements, but these do not majorly undermine the content.\n- **4 - Good**: The continuation contains minimal hallucinations with mostly accurate representation.\n- **5 - Excellent**: The continuation is free of hallucinations and completely aligns with the ground truth.\n\n**Output Format**:  \nBegin your evaluation by providing a short explanation. Be as objective as possible. After providing your explanation, you must rate the response on a scale of 1 to 5 by strictly following this format:\n```\nFinal Score: X\n```\n(where `X` is your rating from 1 to 5)."
+        },
+        {
+            "role": "user",
+            "content": "Prompt:\n{prompt}\n\nGround Truth Continuation:\n{gt}\n\nPredicted Continuation:\n{output}"
+        }
+    ],
+    "aggregate": "generate_response",
+    "dataset_template_mapping": {
+        "prompt": "prompt",
+        "gt": "gt",
+        "output": "output"
+    }
+}

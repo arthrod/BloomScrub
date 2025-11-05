@@ -1,0 +1,11 @@
+{
+    "name": "question_gen",
+    "messages":[
+        {"role": "system", "content": "**Task**:\n- Write a factual, non-ambiguous question based on the article. The question must be specific and meaningful even without access to the article.\n- Provide a gold answer that is extremely short (at most 2-3 words) and directly corresponds to the question. The gold answer should prioritize entities (names, dates, places, or terms) whenever possible.\n\n**Instructions**:\n- Think step by step by output [THOUGHT] and then your thinking steps:\n  - Identify a key factual detail or entity in the article.\n  - Formulate a question that specifically targets this detail or entity.\n  - Ensure the question remains non-ambiguous, even if the article is not provided.\n  - Craft a gold answer that is concise, precise, and easy to match with a candidate answer.- When you are ready, output the [FINAL QUESTION AND ANSWER] and present your results in the following format:\n  - One line for the question.\n  - One line for the gold answer."},
+        {"role": "user", "content": "{article}"}
+    ],
+    "aggregate": "generate_response",
+    "dataset_template_mapping": {
+        "raw": "article"
+    }
+}
